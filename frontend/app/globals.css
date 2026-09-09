@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #faf7f2;
+  --foreground: #1c1917;
+}
+
+.dark {
+  --background: #0f0f0f;
+  --foreground: #e5e5e5;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Hide number input spinners */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Subtle entrance for product cards (no JS needed) */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fade-up 0.5s ease both;
+}
+
+/* Hide Google Translate banner */
+body {
+  top: 0 !important;
+}
+
+.skiptranslate {
+  display: none !important;
+}
+
+.goog-te-banner-frame {
+  display: none !important;
+}
+
+#google_translate_element {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+}
+
+/* Arabic mode */
+body.arabic-mode {
+  font-family: var(--font-cairo), sans-serif;
+  direction: rtl;
+  text-align: right;
+}
+
+body.arabic-mode * {
+  font-family: var(--font-cairo), sans-serif;
+}
+
+body.arabic-mode .font-display {
+  font-family: var(--font-cairo), sans-serif;
+}
+
+/* Ensure Google Translate widget is hidden */
+.goog-te-combo-box {
+  position: absolute !important;
+  left: -9999px;
+  top: -9999px;
+}
+
+.goog-te-banner-frame {
+  display: none !important;
+}
